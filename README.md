@@ -1,5 +1,9 @@
 # Sabre API Wrapper for Laravel
 
+[![tests](https://github.com/santosdave/sabre-wrapper/actions/workflows/tests.yml/badge.svg)](https://github.com/santosdave/sabre-wrapper/actions/workflows/tests.yml)
+[![Latest Version](https://img.shields.io/packagist/v/santosdave/sabre-wrapper.svg)](https://packagist.org/packages/santosdave/sabre-wrapper)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE.md)
+
 A robust Laravel wrapper for Sabre APIs supporting both REST and SOAP endpoints with comprehensive authentication handling.
 
 A comprehensive Laravel wrapper for Sabre NDC APIs supporting both basic and advanced NDC flows.
@@ -20,7 +24,7 @@ A comprehensive Laravel wrapper for Sabre NDC APIs supporting both basic and adv
 ## Requirements
 
 - PHP 8.1 or higher
-- Laravel 8.0 or higher
+- Laravel 10, 11 or 12
 - PHP SOAP extension installed and enabled
 - Valid Sabre API credentials with appropriate access levels
 - Composer for package management
@@ -32,145 +36,7 @@ A comprehensive Laravel wrapper for Sabre NDC APIs supporting both basic and adv
 composer require santosdave/sabre-wrapper
 ```
 
-The service provider will automatically register itself in Laravel 8+. For earlier versions, add the provider manually:
-
-```php
-// config/app.php
-'providers' => [
-    // ...
-    Santosdave\SabreWrapper\SabreServiceProvider::class,
-],
-
-'aliases' => [
-    // ...
-    'Sabre' => Santosdave\SabreWrapper\Facades\Sabre::class,
-]
-```
-
-## Configuration
-
-1. Publish the config file:
-
-```bash
-php artisan vendor:publish --provider="Santosdave\SabreWrapper\SabreServiceProvider"
-```
-
-2. Add the following environment variables to your `.env` file:
-
-```env
-# Required Sabre Credentials
-SABRE_USERNAME=
-SABRE_PASSWORD=
-SABRE_PCC=
-SABRE_CLIENT_ID=
-SABRE_CLIENT_SECRET=
-
-# Environment (cert or prod)
-SABRE_ENVIRONMENT=cert
-
-# Authentication Settings
-SABRE_AUTH_VERSION=3
-SABRE_AUTH_METHOD=rest
-
-# Token Lifetimes (in seconds)
-SABRE_REST_TOKEN_LIFETIME=604800
-SABRE_SOAP_SESSION_LIFETIME=900
-SABRE_SOAP_STATELESS_LIFETIME=604800
-
-# Refresh Thresholds (in seconds)
-SABRE_REST_REFRESH_THRESHOLD=300
-SABRE_SOAP_SESSION_REFRESH_THRESHOLD=60
-SABRE_SOAP_STATELESS_REFRESH_THRESHOLD=3600
-
-# Session Pool Settings
-SABRE_SESSION_POOL_ENABLED=true
-SABRE_SESSION_POOL_SIZE=5
-SABRE_SESSION_POOL_CLEANUP_INTERVAL=900
-SABRE_SESSION_POOL_LOCK_TIMEOUT=10
-
-
-# Request Settings
-SABRE_REQUEST_TIMEOUT=30
-SABRE_REQUEST_RETRIES=3
-SABRE_REQUEST_RETRY_DELAY=1000
-SABRE_VERIFY_SSL=true
-
-# Authentication Retry Settings
-SABRE_AUTH_RETRY_MAX_ATTEMPTS=3
-SABRE_AUTH_RETRY_DELAY_MS=1000
-SABRE_AUTH_RETRY_MULTIPLIER=2
-
-# Caching Settings
-SABRE_CACHE_ENABLED=true
-SABRE_CACHE_TTL=3600
-SABRE_CACHE_PREFIX=sabre:
-
-# Logging Settings
-SABRE_LOGGING_ENABLED=true
-SABRE_LOG_CHANNEL=sabre
-SABRE_LOG_LEVEL=debug
-
-# Monitoring
-SABRE_HEALTH_CHECK_INTERVAL=60
-SABRE_HEALTH_NOTIFICATION_THRESHOLD=3
-
-# Queue Settings
-SABRE_DEFAULT_QUEUE=100
-SABRE_DEFAULT_QUEUE_CATEGORY=0
-SABRE_QUEUE_AUTO_REMOVE=true
-SABRE_QUEUE_POLLING_ENABLED=false
-SABRE_QUEUE_POLLING_INTERVAL=300
-SABRE_QUEUE_POLLING_MAX_ITEMS=50
-SABRE_QUEUE_RETRY_ATTEMPTS=3
-SABRE_QUEUE_RETRY_DELAY=5
-```
-
-3. Configuration File Details (config/sabre.php):
-
-```php
-return [
-    /*
-    |--------------------------------------------------------------------------
-    | Sabre API Environment
-    |--------------------------------------------------------------------------
-    |
-    | This value determines which Sabre API environment to use.
-    | Supported: "cert", "prod"
-    */
-    'environment' => env('SABRE_ENVIRONMENT', 'cert'),
-
-    /*
-    |--------------------------------------------------------------------------
-    | API Endpoints
-    |--------------------------------------------------------------------------
-    */
-    'endpoints' => [
-        'cert' => [
-            'rest' => 'https://api.cert.platform.sabre.com',
-            'soap' => 'https://webservices.cert.platform.sabre.com'
-        ],
-        'prod' => [
-            'rest' => 'https://api.platform.sabre.com',
-            'soap' => 'https://webservices.platform.sabre.com'
-        ]
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | API Credentials
-    |--------------------------------------------------------------------------
-    */
-    'credentials' => [
-        'username' => env('SABRE_USERNAME'),
-        'password' => env('SABRE_PASSWORD'),
-        'pcc' => env('SABRE_PCC'),
-        'client_id' => env('SABRE_CLIENT_ID'),
-        'client_secret' => env('SABRE_CLIENT_SECRET')
-    ],
-
-    // ... Full configuration details
-];
-```
+The service provider is auto-discovered by Laravel.
 
 ## Basic Usage
 
@@ -603,10 +469,18 @@ This package is open-sourced software licensed under the MIT license.
 
 For issues and feature requests, please use the [GitHub issue tracker](https://github.com/santosdave/sabre-wrapper/issues).
 
+## Documentation
+
+Topic guides live in [`docs/`](docs/): authentication and token management, availability and cache shopping, exchange and queue services, logging, NDC implementation examples, and service examples.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## Contributing
 
 Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 ## Security
 
-If you discover any security related issues, please email your security contact instead of using the issue tracker.
+If you discover a security issue, email santosdave86@gmail.com instead of using the issue tracker.
